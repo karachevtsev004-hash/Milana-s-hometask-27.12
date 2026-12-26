@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Quest — Knopa & Luntik</title>
+<style>
+:root{--red:#c94350;--green:#28745c;--gold:#f2c96d;--ink:#263449;--cream:#fffaf0}
+*{box-sizing:border-box}body{margin:0;font-family:Trebuchet MS,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#e9f5ef,#fff4e5);min-height:100vh}
+header{background:linear-gradient(120deg,#174e43,#28745c);color:white;text-align:center;padding:26px 16px 30px;position:relative;overflow:hidden}
+header:before{content:"❄  ✦  ❄  ✧  ❄  ✦  ❄";position:absolute;top:8px;left:0;right:0;color:#ffffff66;font-size:24px;letter-spacing:15px}
+h1{font-size:clamp(28px,5vw,44px);margin:12px 0 5px}.sub{opacity:.95}
+main{max-width:900px;margin:22px auto;padding:0 14px}.panel{background:#fff;border:2px solid #e8e1d3;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #27463812}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scene{min-height:145px;border-radius:16px;display:grid;place-items:center;text-align:center;padding:14px;background:linear-gradient(140deg,#e8f5ee,#fff0d8);font-size:19px}.emoji{font-size:54px;display:block}
+h2{color:var(--green);margin-top:0}.tag{display:inline-block;background:#fff0cf;border-radius:30px;padding:6px 12px;margin:3px;font-size:13px}
+button{border:0;border-radius:12px;padding:12px 20px;background:var(--red);color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin:8px 5px 0 0}button.secondary{background:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:10px;background:#e7e7e7;border-radius:10px;overflow:hidden;margin:12px 0}.bar{height:100%;background:var(--gold);width:0;transition:.3s}
+.step{display:none}.step.active{display:block}.q{padding:13px;background:#f8faf8;border-radius:12px;margin:12px 0}.q p{margin:0 0 9px;font-weight:bold}
+label{display:block;margin:7px 0;cursor:pointer}input[type=text],textarea{width:100%;padding:11px;border:1px solid #cbd5ce;border-radius:9px;font:inherit}textarea{min-height:76px;resize:vertical}
+.small{font-size:14px;color:#5d6b68}.feedback{font-weight:bold;margin-top:10px}.good{color:#16834e}.bad{color:#bf3542}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.score{font-size:28px;color:var(--green);font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #d9dfda;padding:8px;text-align:left;vertical-align:top}th{background:#eaf4ed}
+footer{text-align:center;color:#63736c;padding:25px;font-size:13px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.panel{padding:16px}table{font-size:12px}}
+@media print{body{background:white}.no-print,header .sub,#startPanel{display:none!important}.panel{box-shadow:none;break-inside:avoid}header{background:white;color:#174e43}}
+</style></head>
+<body>
+<header><div>🎄 ✨ 🎁 ✨ 🎄</div><h1>Christmas & New Year Quest</h1><div class="sub">A magical Present Simple adventure with Knopa & Luntik</div></header>
+<main>
+<section class="panel" id="startPanel">
+<div class="hero">
+ <div class="scene"><div><span class="emoji">🐱🎀</span><b>Knopa</b><br><span class="small">the Christmas cat</span></div></div>
+ <div class="scene"><div><span class="emoji">🐶🧣</span><b>Luntik</b><br><span class="small">the New Year dog</span></div></div>
+</div>
+<h2>Привет, Милана! 🎅</h2>
+<p>Кнопа и Лунтик потеряли волшебную звезду для ёлки. Помоги друзьям пройти три испытания: <b>Reading, Grammar, Writing</b> — и вернуть праздник!</p>
+<p><span class="tag">⏱ 20 минут</span><span class="tag">📖 Reading</span><span class="tag">🧩 Grammar</span><span class="tag">✍️ Writing</span><span class="tag">🏆 15 баллов</span></p>
+<p class="small">В заданиях используй Present Simple. Время можно контролировать самостоятельно. После последнего задания появится подробный отчёт, который можно распечатать или сохранить как PDF.</p>
+<label>Имя ученицы <input id="student" type="text" value="Милана"></label>
+<button onclick="start()">Начать квест ✨</button>
+</section>
+
+<div id="quest" style="display:none">
+<div class="panel no-print"><b id="stageName">Испытание 1 из 3</b><div class="progress"><div class="bar" id="bar"></div></div><span class="small" id="stageHint">Reading</span></div>
+
+<section class="panel step active" id="s1">
+<h2>📖 Mission 1: The missing Christmas star</h2>
+<div class="scene"><div><span class="emoji">🎄⭐🐱🐶</span><b>Read the story carefully!</b></div></div>
+<p><b>Knopa and Luntik love winter holidays.</b> Knopa is a little cat. She usually sleeps near the warm fireplace, but today she helps decorate the Christmas tree. She puts red balls on the tree. Luntik is a friendly dog. He carries small presents and plays with a golden bell. He doesn't eat the Christmas cookies because they are for the party. Every evening, Knopa and Luntik look at the lights. Do they enjoy New Year? Yes, they do! They want to find the magic star.</p>
+<div class="q"><p>1. Where does Knopa usually sleep?</p>
+<label><input type="radio" name="r1" value="a"> Near the warm fireplace.</label><label><input type="radio" name="r1" value="b"> Under the table.</label><label><input type="radio" name="r1" value="c"> In the garden.</label></div>
+<div class="q"><p>2. What does Knopa put on the tree?</p>
+<label><input type="radio" name="r2" value="a"> Blue toys.</label><label><input type="radio" name="r2" value="b"> Red balls.</label><label><input type="radio" name="r2" value="c"> Small presents.</label></div>
+<div class="q"><p>3. Why doesn't Luntik eat the cookies?</p>
+<label><input type="radio" name="r3" value="a"> He doesn't like cookies.</label><label><input type="radio" name="r3" value="b"> They are for the party.</label><label><input type="radio" name="r3" value="c"> He is not hungry.</label></div>
+<div class="q"><p>4. Do Knopa and Luntik enjoy New Year?</p>
+<label><input type="radio" name="r4" value="a"> Yes, they do.</label><label><input type="radio" name="r4" value="b"> No, they don't.</label></div>
+<div class="actions"><button class="secondary" onclick="go(2)">Next: Grammar →</button></div>
+</section>
+
+<section class="panel step" id="s2">
+<h2>🧩 Mission 2: Grammar snowflakes</h2>
+<p>Выбери правильный вариант. Помни: <b>he / she / it + verb-s</b>; <b>don't / doesn't + verb</b>; <b>Do / Does + subject + verb?</b></p>
+<div class="q"><p>5. Knopa ___ (like) Christmas lights.</p><label><input type="radio" name="g5" value="like"> like</label><label><input type="radio" name="g5" value="likes"> likes</label><label><input type="radio" name="g5" value="liking"> liking</label></div>
+<div class="q"><p>6. Luntik ___ (not / sleep) in the garden.</p><label><input type="radio" name="g6" value="don't sleep"> don't sleep</label><label><input type="radio" name="g6" value="doesn't sleeps"> doesn't sleeps</label><label><input type="radio" name="g6" value="doesn't sleep"> doesn't sleep</label></div>
+<div class="q"><p>7. ___ Knopa help decorate the tree?</p><label><input type="radio" name="g7" value="Do"> Do</label><label><input type="radio" name="g7" value="Does"> Does</label><label><input type="radio" name="g7" value="Is"> Is</label></div>
+<div class="q"><p>8. They ___ (play) with the snow.</p><label><input type="radio" name="g8" value="plays"> plays</label><label><input type="radio" name="g8" value="play"> play</label><label><input type="radio" name="g8" value="playing"> playing</label></div>
+<div class="q"><p>9. Choose the negative sentence.</p><label><input type="radio" name="g9" value="a"> Luntik carries presents.</label><label><input type="radio" name="g9" value="b"> Luntik doesn't carry presents.</label><label><input type="radio" name="g9" value="c"> Does Luntik carry presents?</label></div>
+<div class="q"><p>10. Choose the interrogative sentence.</p><label><input type="radio" name="g10" value="a"> Knopa loves winter.</label><label><input type="radio" name="g10" value="b"> Knopa doesn't love winter.</label><label><input type="radio" name="g10" value="c"> Does Knopa love winter?</label></div>
+<div class="q"><p>11. What type is this sentence: “Luntik doesn't eat cookies.”</p><label><input type="radio" name="g11" value="Affirmative"> Affirmative</label><label><input type="radio" name="g11" value="Negative"> Negative</label><label><input type="radio" name="g11" value="Interrogative"> Interrogative</label></div>
+<div class="q"><p>12. What type is this sentence: “Do they like snow?”</p><label><input type="radio" name="g12" value="Affirmative"> Affirmative</label><label><input type="radio" name="g12" value="Negative"> Negative</label><label><input type="radio" name="g12" value="Interrogative"> Interrogative</label></div>
+<div class="actions"><button class="secondary" onclick="go(3)">Next: Writing →</button></div>
+</section>
+
+<section class="panel step" id="s3">
+<h2>✍️ Mission 3: Write a Christmas message</h2>
+<p>Помоги Кнопе и Лунтику написать письмо Санте. Составь свои предложения в Present Simple.</p>
+<div class="q"><p>13. Напиши утвердительное предложение о Кнопе (например: Knopa likes…)</p><textarea id="w13" placeholder="Knopa ..."></textarea></div>
+<div class="q"><p>14. Напиши отрицательное предложение о Лунтике (например: Luntik doesn't…)</p><textarea id="w14" placeholder="Luntik doesn't ..."></textarea></div>
+<div class="q"><p>15. Напиши вопрос о Кнопе или Лунтике (начни с Do или Does).</p><textarea id="w15" placeholder="Does Knopa ...?"></textarea></div>
+<p class="small">Письменные ответы будут показаны учителю в отчёте и отправлены в Google Sheets. Они требуют проверки учителем и не оцениваются автоматически.</p>
+<div class="actions"><button onclick="finish()">Завершить квест 🏆</button></div>
+</section>
+
+<section class="panel step" id="results">
+<h2>🏆 Quest completed!</h2><p id="congrats"></p><div class="score" id="score"></div><p id="comment"></p>
+<h3>Подробный отчёт для учителя</h3><p id="cloudStatus" class="small" role="status">Отправляем результат в электронную таблицу…</p><div id="report"></div>
+<div class="actions no-print"><button onclick="window.print()">🖨 Печать / сохранить PDF</button><button class="secondary" onclick="downloadReport()">⬇ Скачать отчёт TXT</button></div>
+<p class="small">Совет: нажмите «Печать / сохранить PDF», затем в окне печати выберите «Сохранить как PDF».</p>
+</section>
+</div>
+</main>
+<footer>Made for Milana • Knopa 🐱 & Luntik 🐶 • Merry Christmas & Happy New Year!</footer>
+<script>
+const answers={
+r1:{a:"a",q:"Where does Knopa usually sleep?",correct:"Near the warm fireplace."},
+r2:{a:"b",q:"What does Knopa put on the tree?",correct:"Red balls."},
+r3:{a:"b",q:"Why doesn't Luntik eat the cookies?",correct:"They are for the party."},
+r4:{a:"a",q:"Do Knopa and Luntik enjoy New Year?",correct:"Yes, they do."},
+g5:{a:"likes",q:"Knopa ___ (like) Christmas lights.",correct:"likes"},
+g6:{a:"doesn't sleep",q:"Luntik ___ (not / sleep) in the garden.",correct:"doesn't sleep"},
+g7:{a:"Does",q:"___ Knopa help decorate the tree?",correct:"Does"},
+g8:{a:"play",q:"They ___ (play) with the snow.",correct:"play"},
+g9:{a:"b",q:"Choose the negative sentence.",correct:"Luntik doesn't carry presents."},
+g10:{a:"c",q:"Choose the interrogative sentence.",correct:"Does Knopa love winter?"},
+g11:{a:"Negative",q:"Type: Luntik doesn't eat cookies.",correct:"Negative"},
+g12:{a:"Interrogative",q:"Type: Do they like snow?",correct:"Interrogative"}
+};
+const labels={r1:{a:"Near the warm fireplace.",b:"Under the table.",c:"In the garden."},r2:{a:"Blue toys.",b:"Red balls.",c:"Small presents."},r3:{a:"He doesn't like cookies.",b:"They are for the party.",c:"He is not hungry."},r4:{a:"Yes, they do.",b:"No, they don't."},g5:{like:"like",likes:"likes",liking:"liking"},g6:{"don't sleep":"don't sleep","doesn't sleeps":"doesn't sleeps","doesn't sleep":"doesn't sleep"},g7:{Do:"Do",Does:"Does",Is:"Is"},g8:{plays:"plays",play:"play",playing:"playing"},g9:{a:"Luntik carries presents.",b:"Luntik doesn't carry presents.",c:"Does Luntik carry presents?"},g10:{a:"Knopa loves winter.",b:"Knopa doesn't love winter.",c:"Does Knopa love winter?"},g11:{Affirmative:"Affirmative",Negative:"Negative",Interrogative:"Interrogative"},g12:{Affirmative:"Affirmative",Negative:"Negative",Interrogative:"Interrogative"}};
+const GOOGLE_SHEETS_URL='https://script.google.com/macros/s/AKfycbwBFad3FAU7jeKEgs06kDp-KJ0iusizr61sa6vyCs_5nBM9YMPdzaPfT97mkdC-xYi6/exec';
+let current=1, startedAt=null;
+function start(){startedAt=Date.now();document.getElementById('startPanel').style.display='none';document.getElementById('quest').style.display='block';window.scrollTo(0,0)}
+function go(n){document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');current=n;document.getElementById('stageName').textContent='Испытание '+n+' из 3';document.getElementById('stageHint').textContent=['','📖 Reading','🧩 Grammar','✍️ Writing'][n];document.getElementById('bar').style.width=(n-1)*50+'%';window.scrollTo({top:0,behavior:'smooth'})}
+function selected(name){let x=document.querySelector('input[name="'+name+'"]:checked');return x?x.value:''}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let finalText='';
+function finish(){
+ let total=0, rows=[];
+ for(const [id,item] of Object.entries(answers)){let v=selected(id),ok=v===item.a;if(ok)total++;rows.push({id,q:item.q,student:v?(labels[id][v]||v):'Нет ответа',correct:item.correct,points:ok?1:0})}
+ const writings=[['13. Affirmative sentence about Knopa',document.getElementById('w13').value],['14. Negative sentence about Luntik',document.getElementById('w14').value],['15. Interrogative sentence',document.getElementById('w15').value]];
+ let name=document.getElementById('student').value.trim()||'Милана',pct=Math.round(total/12*100),date=new Date().toLocaleString('ru-RU');
+ document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));document.getElementById('results').classList.add('active');document.getElementById('bar').style.width='100%';document.getElementById('stageName').textContent='Квест завершён';document.getElementById('stageHint').textContent='🏆 Results';
+ document.getElementById('congrats').textContent='Поздравляем, '+name+'! Ты помогла Кнопе и Лунтику найти волшебную звезду!';
+ document.getElementById('score').textContent=total+' / 12 баллов ('+pct+'%)';
+ document.getElementById('comment').textContent=pct>=85?'Fantastic work! Excellent result! 🌟':pct>=65?'Great effort! Повтори задания, в которых были ошибки. 🎁':'Good try! Повтори правила Present Simple и попробуй ещё раз. 💚';
+ let html='<p><b>Ученица:</b> '+esc(name)+'<br><b>Дата:</b> '+esc(date)+'<br><b>Автоматически проверяемые задания:</b> '+total+' из 12</p><table><tr><th>№</th><th>Задание</th><th>Ответ ученицы</th><th>Правильный ответ</th><th>Баллы</th></tr>';
+ rows.forEach(r=>{html+='<tr><td>'+r.id+'</td><td>'+esc(r.q)+'</td><td>'+esc(r.student)+'</td><td>'+esc(r.correct)+'</td><td>'+r.points+'/1</td></tr>'});
+ html+='</table><h3>Writing — проверка учителем</h3><table><tr><th>Задание</th><th>Ответ ученицы</th><th>Критерии для проверки</th></tr>';
+ writings.forEach(w=>html+='<tr><td>'+esc(w[0])+'</td><td>'+esc(w[1]||'Нет ответа')+'</td><td>Смысл, порядок слов, форма глагола, заглавная буква и пунктуация.</td></tr>');
+ html+='</table><p><b>Важно:</b> письменные задания сохранены в отчёте, но не включены в автоматический балл. Учитель оценивает их отдельно.</p><p><b>Рекомендация:</b> '+(pct>=85?'Уверенно использует изученные формы Present Simple.':pct>=65?'Повторить формы do/does и окончание -s в утвердительных предложениях.':'Повторить построение affirmative, negative и interrogative sentences.')+'</p>';
+ document.getElementById('report').innerHTML=html;
+ finalText='CHRISTMAS QUEST — TEACHER REPORT\nStudent: '+name+'\nDate: '+date+'\nScore: '+total+'/12 ('+pct+'%)\n\n'+rows.map(r=>r.id+'. '+r.q+'\nStudent: '+r.student+'\nCorrect: '+r.correct+'\nPoints: '+r.points+'/1').join('\n\n')+'\n\nWRITING:\n'+writings.map(w=>w[0]+'\n'+(w[1]||'No answer')).join('\n\n');
+ const payload={student:name,score:total,total:12,percent:pct,date:date,duration:startedAt?Math.round((Date.now()-startedAt)/60000):null,answers:rows,writings:writings.map(w=>({task:w[0],answer:w[1]||''})),completedAt:new Date().toISOString()};
+ sendToGoogleSheets(payload);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+async function sendToGoogleSheets(payload){
+ const status=document.getElementById('cloudStatus');
+ status.textContent='⏳ Отправляем результат в Google Sheets…';
+ try{
+   await fetch(GOOGLE_SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+   status.textContent='📨 Запрос на отправку выполнен. Поскольку Google не возвращает странице подтверждение в этом режиме, откройте свою Google-таблицу и проверьте, появилась ли новая строка.';
+ }catch(error){
+   status.textContent='⚠️ Не удалось отправить результат автоматически. Сохраните отчёт TXT или PDF и отправьте его учителю.';
+ }
+}
+function downloadReport(){let blob=new Blob([finalText],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Milana_Christmas_Quest_Report.txt';a.click();URL.revokeObjectURL(url)}
+</script></body></html>
